@@ -1,0 +1,4 @@
+# Cloudflare Pages config. `functions/` next to this file is picked up automatically.
+name = "agile-austin-product-and-ai-sig"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"

@@ -1,0 +1,14 @@
+{
+  "name": "agile-austin-product-and-ai-sig",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Single-page site for the Agile Austin Product and AI SIG, built for Cloudflare Pages.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.js",
+    "cf:dev": "npx wrangler pages dev public",
+    "cf:deploy": "npx wrangler pages deploy public --project-name agile-austin-product-and-ai-sig"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product and AI SIG | Agile Austin</title>
+  <meta name="description" content="The Agile Austin Product and AI Special Interest Group explores the intersection of Product, AI, and Agile. Free monthly sessions on Zoom, the last Friday of the month, 3 to 4 PM Central." />
+  <meta property="og:title" content="Agile Austin Product and AI SIG" />
+  <meta property="og:description" content="Free monthly sessions on the intersection of Product, AI, and Agile." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Top nav bar: same gold bar as agileaustin.org -->
+  <nav class="topbar" aria-label="Sections">
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#sessions">Upcoming</a></li>
+      <li><a href="#recordings">Recordings</a></li>
+      <li><a href="#speak">Speak</a></li>
+      <li><a href="#leads">Co-leads</a></li>
+      <li><a href="#community">Community</a></li>
+    </ul>
+  </nav>
+
+  <header class="brandbar">
+    <div class="wrap brandbar-inner">
+      <a class="logo" href="https://www.agileaustin.org" aria-label="Agile Austin home">
+        <img src="/agile-austin-logo.svg" alt="Agile Austin" width="180" height="58" />
+      </a>
+      <span class="sig-tag">Product and AI SIG</span>
+      <a class="btn btn-sky btn-sm" href="https://www.meetup.com/agileaustin/events/?keywords=product+and+ai" target="_blank" rel="noopener">RSVP on Meetup</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="shape tri" aria-hidden="true"></div>
+      <div class="shape sq" aria-hidden="true"></div>
+      <div class="shape dots" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-panel">
+          <p class="eyebrow">Agile Austin Special Interest Group</p>
+          <h1>Product and AI SIG</h1>
+          <p class="lede">Where Product, AI, and Agile meet. A monthly gathering of practitioners learning together how to build better products, ethically, in a fast-moving AI world.</p>
+          <ul class="facts">
+            <li><strong>When</strong> Last Friday of the month</li>
+            <li><strong>Time</strong> 3:00 to 4:00 PM Central</li>
+            <li><strong>Where</strong> Zoom</li>
+            <li><strong>Cost</strong> Free</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-gold" href="https://www.meetup.com/agileaustin/events/?keywords=product+and+ai" target="_blank" rel="noopener">Join an upcoming session</a>
+            <a class="btn btn-ghost" href="#recordings">Watch past talks</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Purpose -->
+    <section id="about" class="section">
+      <div class="wrap two-col">
+        <div>
+          <h2 class="kicker">Our purpose</h2>
+          <p class="big">The Agile Austin Product &amp; AI SIG focuses on learning about the intersection of <mark>Product</mark>, <mark>AI</mark>, and <mark>Agile</mark>.</p>
+        </div>
+        <div class="prose">
+          <p>We evaluate the potential benefits and pitfalls that help our organizations, and the people within them, ethically adopt AI.</p>
+          <p>Given the rapidly changing nature of AI, and how it applies to designing and building products, the agenda is&hellip; agile! We explore a broad range of topics, speakers, and educational areas.</p>
+        </div>
+      </div>
+      <div class="wrap pillars">
+        <div class="pillar"><span class="pill-num">01</span><h3>Product</h3><p>Discovery, strategy, and delivering real customer value.</p></div>
+        <div class="pillar"><span class="pill-num">02</span><h3>AI</h3><p>What works, what doesn't, and how to adopt it responsibly.</p></div>
+        <div class="pillar"><span class="pill-num">03</span><h3>Agile</h3><p>Values, principles, and practices for teams in a changing world.</p></div>
+      </div>
+    </section>
+
+    <!-- Upcoming -->
+    <section id="sessions" class="section sky">
+      <div class="wrap">
+        <h2 class="section-title">Upcoming sessions</h2>
+        <p class="section-sub">Sessions run 3:00 to 4:00 PM Central on Zoom. RSVP on Meetup for the topic, speaker, and Zoom link.</p>
+        <div id="upcoming" class="upcoming-grid"></div>
+        <div class="center">
+          <a class="btn btn-navy" href="https://www.meetup.com/agileaustin/events/?keywords=product+and+ai" target="_blank" rel="noopener">See all SIG events on Meetup</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recordings (dynamic) -->
+    <section id="recordings" class="section">
+      <div class="wrap">
+        <h2 class="section-title">Latest recordings</h2>
+        <p class="section-sub">Missed a session? Here are our five most recent talks, pulled live from our YouTube playlist.</p>
+        <div id="recording-list" class="rec-grid" aria-live="polite">
+          <div class="rec-skeleton"></div><div class="rec-skeleton"></div><div class="rec-skeleton"></div>
+        </div>
+        <div class="center">
+          <a class="btn btn-navy" href="https://www.youtube.com/playlist?list=PLZdWqQrud1yr07HTKBeQeXUgwnbw6kOfj" target="_blank" rel="noopener">See the full playlist</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Speak -->
+    <section id="speak" class="section dark">
+      <div class="shape tri small" aria-hidden="true"></div>
+      <div class="wrap two-col">
+        <div>
+          <p class="eyebrow gold">Call for speakers</p>
+          <h2 class="section-title light">Could this be you?</h2>
+          <p class="big light">What have you learned at the intersection of Product, AI, and Agile? We'd love to hear it.</p>
+          <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLScfI2c-KVxOX05vBgjLEoYJuOPzPxSE25J7EgGPZ8s8Eb5HkQ/viewform" target="_blank" rel="noopener">Submit a talk</a>
+        </div>
+        <ol class="steps">
+          <li><span>1</span><div><h3>Tell us about your talk</h3><p>Fill out the short speaker form with your topic, abstract, and bio.</p></div></li>
+          <li><span>2</span><div><h3>We do the setup</h3><p>We build the slide deck intro, the Meetup event, and the Zoom, and send them for your review.</p></div></li>
+          <li><span>3</span><div><h3>Share what you know</h3><p>Present to the community on Zoom. Sessions are recorded and shared on our YouTube playlist.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Co-leads -->
+    <section id="leads" class="section">
+      <div class="wrap">
+        <h2 class="section-title">Meet the co-leads</h2>
+        <div class="leads">
+          <article class="lead">
+            <div class="avatar" data-initials="MR"><img src="/images/matt-roberts.jpg" alt="Matt Roberts" width="120" height="120" loading="lazy" onerror="this.remove()" /></div>
+            <div>
+              <h3>Matt Roberts</h3>
+              <p class="since">Agile Austin member since 2007</p>
+              <p>Matt is a Product Engineering leader, building systems of People, Products &amp; Technology, and Process that relentlessly improve through value delivery. He specializes in products that help humans get actionable insight from data and automation.</p>
+              <ul class="lead-links">
+                <li><a class="li" href="https://www.linkedin.com/in/cpgmattr/" target="_blank" rel="noopener" aria-label="Matt Roberts on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></li>
+                <li><a href="mailto:matt.roberts@agileaustin.org">matt.roberts@agileaustin.org</a></li>
+              </ul>
+            </div>
+          </article>
+          <article class="lead">
+            <div class="avatar alt" data-initials="VS"><img src="/images/vishal-sheth.jpg" alt="Vishal Sheth" width="120" height="120" loading="lazy" onerror="this.remove()" /></div>
+            <div>
+              <h3>Vishal Sheth</h3>
+              <p class="since">Agile Austin member since 2007</p>
+              <p>Vishal is a Business Growth, Strategic Transformation &amp; Operational Efficiency leader with proven experience delivering web-based, SaaS, and enterprise products, with revenues from $50-500M, in domains such as FinTech, Hardware, Content Management, and Supply Chain Management.</p>
+              <ul class="lead-links">
+                <li><a class="li" href="https://www.linkedin.com/in/vishalsheth/" target="_blank" rel="noopener" aria-label="Vishal Sheth on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.850 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></li>
+                <li><a href="mailto:vishal.sheth@agileaustin.org">vishal.sheth@agileaustin.org</a></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community -->
+    <section id="community" class="section sky">
+      <div class="wrap cards3">
+        <div class="card">
+          <h3>Join the conversation</h3>
+          <p>Members chat between sessions in the Agile Austin Slack, in <strong>#sig-product-and-ai</strong>.</p>
+          <a class="link" href="https://www.agileaustin.org" target="_blank" rel="noopener">Get Slack access with membership &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>Become a member</h3>
+          <p>Agile Austin membership is $35 a year and includes Slack and member portal access, a vote on the board, and event and training discounts.</p>
+          <a class="link" href="https://www.agileaustin.org" target="_blank" rel="noopener">Join Agile Austin &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>Questions or ideas?</h3>
+          <p>Feedback, a past speaker you want to reach, or just want to chat? Get in touch with the co-leads.</p>
+          <a class="link" href="mailto:matt.roberts@agileaustin.org,vishal.sheth@agileaustin.org">Email us &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="logo footer-logo" href="https://www.agileaustin.org"><img src="/agile-austin-logo-white.svg" alt="Agile Austin" width="150" height="49" /></a>
+        <p>We connect people and foster professional growth through collaborative events which educate our community on uncovering better ways to deliver value through Agile values, principles, and practices.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://www.agileaustin.org" target="_blank" rel="noopener">agileaustin.org</a></li>
+        <li><a href="https://www.meetup.com/agileaustin/" target="_blank" rel="noopener">Agile Austin on Meetup</a></li>
+        <li><a href="https://www.youtube.com/playlist?list=PLZdWqQrud1yr07HTKBeQeXUgwnbw6kOfj" target="_blank" rel="noopener">SIG recordings on YouTube</a></li>
+        <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScfI2c-KVxOX05vBgjLEoYJuOPzPxSE25J7EgGPZ8s8Eb5HkQ/viewform" target="_blank" rel="noopener">Speaker form</a></li>
+      </ul>
+    </div>
+    <p class="legal wrap">&copy; <span id="year"></span> Agile Austin, a 501(c)(6) nonprofit organization.</p>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

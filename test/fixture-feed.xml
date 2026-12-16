@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <title>Agile Austin Product and AI SIG Monthly Meetings</title>
+ <entry>
+  <yt:videoId>DXOUectvzAw</yt:videoId>
+  <title>Product and AI - 2026-11 - Unleashing Micro-Entrepreneurialism with AI</title>
+  <published>2026-11-23T21:43:19+00:00</published>
+  <media:group><media:description>Session Title:
+Unleashing Micro-Entrepreneurialism with AI
+
+Abstract:
+The convergence of serverless cloud infrastructure &amp; advanced AI has dismantled barriers.
+
+Speaker: Lee Fox
+
+Lee Fox is a seasoned software development manager.</media:description></media:group>
+ </entry>
+ <entry>
+  <yt:videoId>ZzrdxVT2WCk</yt:videoId>
+  <title>Product and AI - 2026-10 - The Open-Source AI System I Built to Run My Job Search</title>
+  <published>2026-11-24T06:07:38+00:00</published>
+  <media:group><media:description>A talk.</media:description></media:group>
+ </entry>
+ <entry>
+  <yt:videoId>3ZuuKBNQ9jc</yt:videoId>
+  <title>Product and AI - 2026-04 - Beyond &#8220;Business Value&#8221;</title>
+  <published>2026-04-27T18:02:02+00:00</published>
+ </entry>
+ <entry>
+  <yt:videoId>dznG1Wcc6kU</yt:videoId>
+  <title>Product and AI - 2026-03 - Customer Collaboration II</title>
+  <published>2026-04-27T18:58:34+00:00</published>
+ </entry>
+ <entry>
+  <yt:videoId>GYgaAcTMnys</yt:videoId>
+  <title>Product and AI - 2026-06 - The V.I.B.E. Framework for the AI-Era</title>
+  <published>2026-06-29T14:04:37+00:00</published>
+ </entry>
+ <entry>
+  <yt:videoId>i83_CkDK2R4</yt:videoId>
+  <title>Product and AI - 2026-05 - The New Org Chart for AI Product Development</title>
+  <published>2026-05-30T15:57:40+00:00</published>
+ </entry>
+</feed>
