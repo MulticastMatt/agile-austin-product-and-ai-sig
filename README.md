@@ -4,11 +4,12 @@ A single-page site for the Agile Austin Product and AI SIG, built to host on
 Cloudflare Pages. No build step and no dependencies.
 
 ```
-public/                 the site (index.html, styles.css, app.js, favicon.svg)
+public/                 the site (index.html, styles.css, app.js, js/, images/)
+public/_headers         security headers for Cloudflare Pages
 functions/api/recordings.js   Cloudflare Pages Function: GET /api/recordings
 functions/_lib/youtube.js     reads the YouTube playlist feed, picks the latest 5
 server.mjs              local preview server (same /api/recordings endpoint)
-test/                   tests for the playlist parser
+test/                   unit tests (`npm test`)
 ```
 
 ## Run it locally
@@ -16,7 +17,7 @@ test/                   tests for the playlist parser
 ```
 cd ~/agile-austin-product-and-ai-sig
 npm start          # then open http://localhost:8788
-npm test           # parser tests
+npm test           # unit tests (no install needed; DOM tests need `npm install`)
 ```
 
 ## Latest recordings (automatic)
@@ -30,15 +31,6 @@ it shows up on the site within an hour (Cloudflare caches the feed for 1 hour;
 the local server for 10 minutes). If the feed is unreachable, the page embeds
 the playlist player instead. Keep the playlist ordered newest first: the feed
 only lists its first 15 videos.
-
-## Upcoming sessions
-
-Computed in `public/app.js`: the last Friday of each month. Edit the lists at
-the top of that file when a month is different:
-
-- `SKIP_MONTHS`: months with no session, e.g. `"2026-12"`
-- `MOVED`: a session on another date, e.g. `"2027-11": "2027-11-19"`
-- `TOPICS`: an announced topic or speaker for a date
 
 ## Deploy to Cloudflare Pages
 

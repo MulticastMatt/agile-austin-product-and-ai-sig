@@ -22,7 +22,6 @@
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <ul id="nav-links">
       <li><a href="#about">About</a></li>
-      <li><a href="#sessions">Upcoming</a></li>
       <li><a href="#recordings">Recordings</a></li>
       <li><a href="#speak">Speak</a></li>
       <li><a href="#leads">Co-leads</a></li>
@@ -84,18 +83,6 @@
       </div>
     </section>
 
-    <!-- Upcoming -->
-    <section id="sessions" class="section sky">
-      <div class="wrap">
-        <h2 class="section-title">Upcoming sessions</h2>
-        <p class="section-sub">Sessions run 3:00 to 4:00 PM Central on Zoom. RSVP on Meetup for the topic, speaker, and Zoom link.</p>
-        <div id="upcoming" class="upcoming-grid"></div>
-        <div class="center">
-          <a class="btn btn-navy" href="https://www.meetup.com/agileaustin/events/?keywords=product+and+ai" target="_blank" rel="noopener">See all SIG events on Meetup</a>
-        </div>
-      </div>
-    </section>
-
     <!-- Recordings (dynamic) -->
     <section id="recordings" class="section">
       <div class="wrap">
@@ -134,7 +121,7 @@
         <h2 class="section-title">Meet the co-leads</h2>
         <div class="leads">
           <article class="lead">
-            <div class="avatar" data-initials="MR"><img src="/images/matt-roberts.jpg" alt="Matt Roberts" width="120" height="120" loading="lazy" onerror="this.remove()" /></div>
+            <div class="avatar" data-initials="MR"><img src="/images/matt-roberts.jpg" alt="Matt Roberts" width="120" height="120"  /></div>
             <div>
               <h3>Matt Roberts</h3>
               <p class="since">Agile Austin member since 2007</p>
@@ -146,7 +133,7 @@
             </div>
           </article>
           <article class="lead">
-            <div class="avatar alt" data-initials="VS"><img src="/images/vishal-sheth.jpg" alt="Vishal Sheth" width="120" height="120" loading="lazy" onerror="this.remove()" /></div>
+            <div class="avatar alt" data-initials="VS"><img src="/images/vishal-sheth.jpg" alt="Vishal Sheth" width="120" height="120"  /></div>
             <div>
               <h3>Vishal Sheth</h3>
               <p class="since">Agile Austin member since 2007</p>
@@ -199,6 +186,6 @@
     <p class="legal wrap">&copy; <span id="year"></span> Agile Austin, a 501(c)(6) nonprofit organization.</p>
   </footer>
 
-  <script src="/app.js" defer></script>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>

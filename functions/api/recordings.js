@@ -4,7 +4,8 @@
 // show up on the site within an hour without any redeploy.
 import { fetchLatestRecordings } from "../_lib/youtube.js";
 
-const CACHE_SECONDS = 3600;
+const CACHE_SECONDS = 3600;      // successful responses
+const ERROR_CACHE_SECONDS = 60;  // failures, so an outage doesn't hit YouTube on every visit
 
 export async function onRequestGet(context) {
   const cache = caches.default;
@@ -19,14 +20,22 @@ export async function onRequestGet(context) {
       headers: {
         "content-type": "application/json; charset=utf-8",
         "cache-control": `public, max-age=${CACHE_SECONDS}`,
+        "x-content-type-options": "nosniff",
       },
     });
     context.waitUntil(cache.put(cacheKey, response.clone()));
     return response;
   } catch (err) {
-    return new Response(JSON.stringify({ error: String(err.message || err) }), {
+    console.error("recordings feed failed:", err);
+    const response = new Response(JSON.stringify({ error: "Recordings are temporarily unavailable." }), {
       status: 502,
-      headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+      headers: {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": `public, max-age=${ERROR_CACHE_SECONDS}`,
+        "x-content-type-options": "nosniff",
+      },
     });
+    context.waitUntil(cache.put(cacheKey, response.clone()));
+    return response;
   }
 }

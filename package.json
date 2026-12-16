@@ -7,8 +7,13 @@
   "scripts": {
     "start": "node server.mjs",
     "test": "node --test test/*.test.js",
-    "cf:dev": "npx wrangler pages dev public",
-    "cf:deploy": "npx wrangler pages deploy public --project-name agile-austin-product-and-ai-sig"
+    "cf:dev": "npx wrangler@4 pages dev public",
+    "cf:deploy": "npx wrangler@4 pages deploy public --project-name agile-austin-product-and-ai-sig"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "jsdom": "^27.0.0"
+  }
 }
