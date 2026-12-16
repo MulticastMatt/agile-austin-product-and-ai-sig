@@ -62,7 +62,7 @@ h1, h2, h3 { font-family: var(--heading); line-height: 1.15; margin: 0 0 .5em; }
 /* Hero: orange + charcoal panel + geometric shapes, after the SIG slide deck */
 .hero { position: relative; overflow: hidden; background: var(--orange); padding: 80px 0 96px; }
 .hero-inner { position: relative; z-index: 2; }
-.hero-panel { background: var(--charcoal); color: var(--white); max-width: 680px; padding: 48px; border-radius: 4px; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+.hero-panel { background: var(--charcoal); color: var(--white); max-width: 840px; padding: 48px; border-radius: 4px; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
 .hero h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 800; text-transform: uppercase; color: var(--gold); letter-spacing: .01em; }
 .eyebrow { font-family: var(--heading); font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 12px; color: var(--sky); }
 .eyebrow.gold { color: var(--gold); }
@@ -70,7 +70,8 @@ h1, h2, h3 { font-family: var(--heading); line-height: 1.15; margin: 0 0 .5em; }
 .facts { list-style: none; padding: 0; margin: 0 0 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
 .facts li { font-size: 15px; }
 .facts strong { display: block; font-family: var(--heading); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
-.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.actions .btn { padding: 14px 22px; text-align: center; }
 
 .shape { position: absolute; z-index: 1; }
 .shape.tri { right: 6%; top: -40px; width: 0; height: 0; border-left: 170px solid transparent; border-right: 170px solid transparent; border-top: 260px solid var(--navy); }
@@ -169,6 +170,7 @@ h1, h2, h3 { font-family: var(--heading); line-height: 1.15; margin: 0 0 .5em; }
 
 /* Responsive */
 @media (max-width: 900px) {
+  .actions .btn { flex: 1 1 auto; }
   .two-col, .leads, .cards3, .footer-inner { grid-template-columns: 1fr; }
   .pillars { grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .pillar { padding: 22px; }

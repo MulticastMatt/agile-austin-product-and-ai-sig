@@ -51,3 +51,10 @@ test("co-leads show LinkedIn links and the membership line", () => {
   assert.match(html, /https:\/\/www\.linkedin\.com\/in\/vishalsheth\//);
   assert.equal((html.match(/Agile Austin member since 2007/g) || []).length, 2);
 });
+
+test("hero has Join, Watch and Propose a talk buttons, with Propose linking to the speaker form", () => {
+  const actions = html.match(/<div class="actions">([\s\S]*?)<\/div>/)[1];
+  const labels = [...actions.matchAll(/>([^<]+)<\/a>/g)].map((m) => m[1].trim());
+  assert.deepEqual(labels, ["Join an upcoming session", "Watch past talks", "Propose a talk"]);
+  assert.match(actions, /href="https:\/\/docs\.google\.com\/forms\/d\/e\/1FAIpQLScfI2c-KVxOX05vBgjLEoYJuOPzPxSE25J7EgGPZ8s8Eb5HkQ\/viewform"[^>]*>Propose a talk/);
+});
