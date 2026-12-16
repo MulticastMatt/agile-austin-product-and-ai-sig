@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="790" viewBox="0 0 1280 790" font-family="Helvetica, Arial, sans-serif">
+  <title>Agile Austin Product and AI SIG website architecture</title>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#232F3E"/></marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5A6B7B"/></marker>
+    <style>
+      .grp{font-size:13px;font-weight:bold}
+      .lbl{font-size:13px;font-weight:bold;fill:#232F3E;text-anchor:middle}
+      .sub{font-size:11px;fill:#545B64;text-anchor:middle}
+      .flow{fill:none;stroke:#232F3E;stroke-width:1.6;marker-end:url(#ah)}
+      .flowg{fill:none;stroke:#5A6B7B;stroke-width:1.6;stroke-dasharray:6 4;marker-end:url(#ahg)}
+      .note{font-size:11px;fill:#232F3E}
+      .num{fill:#232F3E}
+      .numt{fill:#fff;font-size:12px;font-weight:bold;text-anchor:middle}
+      .glyph{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+
+  <rect width="1280" height="790" fill="#fff"/>
+  <text x="20" y="34" font-size="20" font-weight="bold" fill="#232F3E">Agile Austin Product &amp; AI SIG website: architecture</text>
+
+  <!-- ===== Groups ===== -->
+  <!-- Users -->
+  <rect x="16" y="200" width="190" height="460" rx="2" fill="none" stroke="#879196" stroke-dasharray="5 4"/>
+  <text x="28" y="220" class="grp" fill="#545B64">Users</text>
+
+  <!-- Cloudflare account -->
+  <rect x="246" y="76" width="654" height="640" fill="none" stroke="#F38020" stroke-width="1.6"/>
+  <rect x="246" y="76" width="28" height="28" fill="#F38020"/>
+  <path d="M252,96 a5,5 0 0 1 3,-9 a7,7 0 0 1 13,1 a4.5,4.5 0 0 1 0,8 z" fill="#fff"/>
+  <text x="282" y="95" class="grp" fill="#232F3E">Cloudflare account</text>
+
+  <!-- Edge network -->
+  <rect x="266" y="116" width="614" height="356" fill="#FFF8F2" stroke="#F38020" stroke-dasharray="6 4"/>
+  <text x="278" y="136" class="grp" fill="#B85A0D">Cloudflare global network  ·  Pages project agile-austin-product-and-ai-sig</text>
+
+  <!-- Build -->
+  <rect x="266" y="500" width="614" height="196" fill="#F7FAF2" stroke="#7AA116" stroke-dasharray="6 4"/>
+  <text x="278" y="520" class="grp" fill="#4E6B0B">Cloudflare Pages build (Git-connected)</text>
+
+  <!-- YouTube -->
+  <rect x="930" y="76" width="334" height="256" fill="#FDF3F3" stroke="#D13212" stroke-dasharray="6 4"/>
+  <text x="942" y="96" class="grp" fill="#A1260D">YouTube  ·  SIG recordings playlist</text>
+
+  <!-- External links -->
+  <rect x="930" y="352" width="334" height="120" fill="#F4F6F8" stroke="#879196" stroke-dasharray="6 4"/>
+  <text x="942" y="372" class="grp" fill="#545B64">External sites</text>
+
+  <!-- GitHub -->
+  <rect x="930" y="500" width="334" height="196" fill="#F6F8FA" stroke="#24292F" stroke-dasharray="6 4"/>
+  <text x="942" y="520" class="grp" fill="#24292F">GitHub</text>
+
+  <!-- ===== Nodes (56x56 icons) ===== -->
+  <!-- Visitor -->
+  <rect x="83" y="252" width="56" height="56" rx="6" fill="#3B48CC"/>
+  <g class="glyph"><rect x="94" y="266" width="34" height="27" rx="2"/><path d="M94,273 H128"/></g>
+  <text x="111" y="326" class="lbl">Visitor</text><text x="111" y="341" class="sub">web browser</text>
+
+  <!-- Organizer -->
+  <rect x="83" y="556" width="56" height="56" rx="6" fill="#3B48CC"/>
+  <g class="glyph"><circle cx="111" cy="573" r="7"/><path d="M97,602 a14,12 0 0 1 28,0"/></g>
+  <text x="111" y="630" class="lbl">SIG organizers</text><text x="111" y="645" class="sub">edit the site</text>
+
+  <!-- Static assets -->
+  <rect x="320" y="172" width="56" height="56" rx="6" fill="#F38020"/>
+  <g class="glyph"><path d="M336,184 h16 l8,8 v24 h-24 z"/><path d="M341,200 h14 M341,207 h14"/></g>
+  <text x="348" y="246" class="lbl">Static site</text><text x="348" y="261" class="sub">index.html, CSS, JS, images</text><text x="348" y="275" class="sub">_headers: CSP, HSTS, etc.</text>
+
+  <!-- Pages Function -->
+  <rect x="560" y="172" width="56" height="56" rx="6" fill="#F38020"/>
+  <g class="glyph"><path d="M580,186 c-6,0 -6,4 -6,8 s-2,6 -5,6 c3,0 5,2 5,6 s0,8 6,8"/><path d="M596,186 c6,0 6,4 6,8 s2,6 5,6 c-3,0 -5,2 -5,6 s0,8 -6,8"/></g>
+  <text x="588" y="246" class="lbl">Pages Function</text><text x="588" y="261" class="sub">GET /api/recordings</text><text x="588" y="275" class="sub">latest 5 talks as JSON</text>
+
+  <!-- Edge cache -->
+  <rect x="560" y="352" width="56" height="56" rx="6" fill="#8C4FFF"/>
+  <path d="M592,362 l-14,22 h9 l-4,16 l14,-22 h-9 z" fill="#fff"/>
+  <text x="588" y="426" class="lbl">Edge cache</text><text x="588" y="441" class="sub">1 h fresh · 5 min stale · 60 s error</text>
+
+  <!-- Workers KV -->
+  <rect x="770" y="352" width="56" height="56" rx="6" fill="#7AA116"/>
+  <g class="glyph"><ellipse cx="798" cy="367" rx="13" ry="5"/><path d="M785,367 v24 a13,5 0 0 0 26,0 v-24"/><path d="M785,379 a13,5 0 0 0 26,0"/></g>
+  <text x="798" y="426" class="lbl">Workers KV</text><text x="798" y="441" class="sub">last good list</text><text x="798" y="455" class="sub">(binding RECORDINGS)</text>
+
+  <!-- Pages build -->
+  <rect x="560" y="566" width="56" height="56" rx="6" fill="#7AA116"/>
+  <g class="glyph"><path d="M574,584 l8,10 l-8,10"/><path d="M588,584 l8,10 l-8,10"/><path d="M602,604 h4"/></g>
+  <text x="588" y="640" class="lbl">Build &amp; deploy</text><text x="588" y="655" class="sub">no build step · output: public/</text><text x="588" y="669" class="sub">functions/ + wrangler.toml</text>
+
+  <!-- RSS feed -->
+  <rect x="972" y="122" width="56" height="56" rx="6" fill="#D13212"/>
+  <g class="glyph"><circle cx="987" cy="163" r="2" fill="#fff"/><path d="M986,149 a14,14 0 0 1 14,14"/><path d="M986,137 a26,26 0 0 1 26,26"/></g>
+  <text x="1000" y="196" class="lbl">Playlist RSS feed</text><text x="1000" y="211" class="sub">videos.xml?playlist_id=…</text>
+
+  <!-- Embed player -->
+  <rect x="1150" y="122" width="56" height="56" rx="6" fill="#D13212"/>
+  <path d="M1170,136 v28 l22,-14 z" fill="#fff"/>
+  <text x="1178" y="196" class="lbl">Embed player</text><text x="1178" y="211" class="sub">youtube-nocookie.com</text><text x="1178" y="225" class="sub">+ i.ytimg.com thumbnails</text>
+
+  <!-- External links -->
+  <rect x="972" y="388" width="56" height="56" rx="6" fill="#545B64"/>
+  <g class="glyph"><path d="M996,400 h-12 v32 h32 v-12"/><path d="M1002,398 h14 v14"/><path d="M1016,398 l-16,16"/></g>
+  <text x="1044" y="410" class="lbl" text-anchor="start" style="text-anchor:start">Meetup events</text>
+  <text x="1044" y="426" class="sub" style="text-anchor:start">join an upcoming session</text>
+  <text x="1044" y="446" class="lbl" style="text-anchor:start">Speaker form</text>
+  <text x="1044" y="462" class="sub" style="text-anchor:start">Google Forms · propose a talk</text>
+
+  <!-- GitHub repo -->
+  <rect x="1070" y="566" width="56" height="56" rx="6" fill="#24292F"/>
+  <g class="glyph"><circle cx="1088" cy="580" r="4"/><circle cx="1088" cy="608" r="4"/><circle cx="1108" cy="586" r="4"/><path d="M1088,584 v20"/><path d="M1108,590 c0,8 -20,6 -20,14"/></g>
+  <text x="1098" y="640" class="lbl">Repository</text><text x="1098" y="655" class="sub">MulticastMatt/agile-austin-</text><text x="1098" y="669" class="sub">product-and-ai-sig · main</text>
+
+  <!-- ===== Request flows (numbered) ===== -->
+  <!-- 1 visitor -> static -->
+  <path class="flow" d="M139,276 L314,206"/>
+  <circle class="num" cx="215" cy="246" r="11"/><text class="numt" x="215" y="250">1</text>
+
+  <!-- 2 static (app.js) -> function -->
+  <path class="flow" d="M376,200 L554,200"/>
+  <circle class="num" cx="465" cy="200" r="11"/><text class="numt" x="465" y="204">2</text>
+  <text class="note" x="414" y="190">app.js fetch</text>
+
+  <!-- 3 function <-> cache -->
+  <path class="flow" d="M588,284 L588,346" style="marker-start:url(#ah)"/>
+  <circle class="num" cx="588" cy="315" r="11"/><text class="numt" x="588" y="319">3</text>
+  <text class="note" x="604" y="319">check / store</text>
+
+  <!-- 4 function -> RSS -->
+  <path class="flow" d="M616,190 L966,150"/>
+  <circle class="num" cx="790" cy="170" r="11"/><text class="numt" x="790" y="174">4</text>
+  <text class="note" x="720" y="196">on cache miss</text>
+
+  <!-- 5 function <-> KV -->
+  <path class="flow" d="M616,218 L790,346" style="marker-start:url(#ah)"/>
+  <circle class="num" cx="703" cy="282" r="11"/><text class="numt" x="703" y="286">5</text>
+  <text class="note" x="720" y="276">save good list;</text><text class="note" x="720" y="290">read it if YouTube fails</text>
+
+  <!-- 6 visitor -> embed -->
+  <path class="flow" d="M111,252 L111,56 L1178,56 L1178,116"/>
+  <circle class="num" cx="640" cy="56" r="11"/><text class="numt" x="640" y="60">6</text>
+  <text class="note" x="660" y="50">watch talks; playlist embed if no list is available</text>
+
+  <!-- 7 visitor -> external -->
+  <path class="flow" d="M100,342 L100,486 L1000,486 L1000,450"/>
+  <circle class="num" cx="640" cy="486" r="11"/><text class="numt" x="640" y="490">7</text>
+  <text class="note" x="660" y="482">links from the page</text>
+
+  <!-- ===== Deploy flow (lettered) ===== -->
+  <path class="flowg" d="M139,584 L226,584 L226,744 L1098,744 L1098,682"/>
+  <circle class="num" cx="600" cy="744" r="11" fill="#5A6B7B" style="fill:#5A6B7B"/><text class="numt" x="600" y="748">A</text>
+  <text class="note" x="620" y="740">git push to main</text>
+
+  <path class="flowg" d="M1064,594 L622,594"/>
+  <circle class="num" cx="840" cy="594" r="11" style="fill:#5A6B7B"/><text class="numt" x="840" y="598">B</text>
+  <text class="note" x="740" y="586">webhook: build</text>
+
+  <path class="flowg" d="M588,560 L588,478"/>
+  <circle class="num" cx="588" cy="532" r="11" style="fill:#5A6B7B"/><text class="numt" x="588" y="536">C</text>
+  <text class="note" x="606" y="528">deploy to the edge</text><text class="note" x="606" y="542">(previews for branches)</text>
+
+  <!-- Legend -->
+  <g transform="translate(20,770)">
+    <circle class="num" cx="8" cy="-4" r="8"/><text class="numt" x="8" y="0" style="font-size:10px">1</text>
+    <text class="note" x="22" y="0">Page request flow</text>
+    <circle cx="148" cy="-4" r="8" fill="#5A6B7B"/><text class="numt" x="148" y="0" style="font-size:10px">A</text>
+    <text class="note" x="162" y="0">Deploy flow</text>
+  </g>
+</svg>
