@@ -200,7 +200,7 @@ h1, h2, h3 { font-family: var(--heading); line-height: 1.15; margin: 0 0 .5em; }
   .menu-toggle { display: block; width: 100%; background: none; border: 0; padding: 14px 24px; text-align: left; font-family: var(--heading); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
   .topbar ul { display: none; flex-direction: column; padding-bottom: 8px; }
   .topbar.open ul { display: flex; }
-  .brandbar-inner { flex-wrap: wrap; }
+  .brandbar-inner { flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; }
   .brandbar .btn { display: none; }
   .hero { padding: 40px 0 120px; }
   .hero-panel { padding: 30px 24px; }
