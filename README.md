@@ -28,8 +28,11 @@ and returns the five newest talks, newest first by the month in the title
 ("Product and AI - YYYY-MM - Title"). The speaker comes from the
 "Speaker: ..." line in the video description. Add a video to the playlist and
 it shows up on the site within an hour (Cloudflare caches the feed for 1 hour;
-the local server for 10 minutes). If the feed is unreachable, the page embeds
-the playlist player instead. Keep the playlist ordered newest first: the feed
+the local server for 10 minutes). YouTube's feed has occasional outages, so on
+Cloudflare every good list is also saved to Workers KV (the `RECORDINGS`
+binding in `wrangler.toml`), and during an outage the site keeps showing that
+last good list, checking YouTube again every 5 minutes. If no list has been
+saved yet, the page embeds the playlist player instead. Keep the playlist ordered newest first: the feed
 only lists its first 15 videos.
 
 ## Deploy to Cloudflare Pages
@@ -41,9 +44,11 @@ npx wrangler login
 npm run cf:deploy
 ```
 
-Option B, from GitHub: push this folder to a repo, then in the Cloudflare
-dashboard create a Pages project from it with build command empty and build
-output directory `public`. The `functions/` folder is deployed automatically.
+Option B, from GitHub (how the live site is set up): the Cloudflare Pages
+project `agile-austin-product-and-ai-sig` is connected to this repo, with an
+empty build command and build output directory `public`, so every push to
+`main` redeploys https://agile-austin-product-and-ai-sig.pages.dev. The
+`functions/` folder and the KV binding in `wrangler.toml` deploy with it.
 
 ## Branding
 

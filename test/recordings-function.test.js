@@ -9,8 +9,13 @@ const xml = await readFile(new URL("./fixture-feed.xml", import.meta.url), "utf8
 const realFetch = globalThis.fetch;
 let store, fetchCalls, pending;
 
-function context(url = "https://sig.example/api/recordings") {
-  return { request: new Request(url), waitUntil: (p) => pending.push(p) };
+function context(url = "https://sig.example/api/recordings", env = {}) {
+  return { request: new Request(url), env, waitUntil: (p) => pending.push(p) };
+}
+
+function memoryKV(initial) {
+  const m = new Map(initial ? [["last-good", initial]] : []);
+  return { map: m, get: async (k) => m.get(k) ?? null, put: async (k, v) => { m.set(k, v); } };
 }
 
 beforeEach(() => {
@@ -89,4 +94,50 @@ test("an empty playlist feed returns an empty list, which the page treats as 'us
   const res = await onRequestGet(context());
   assert.equal(res.status, 200);
   assert.deepEqual((await res.json()).videos, []);
+});
+
+test("saves each good list to KV", async () => {
+  mockFeed();
+  const kv = memoryKV();
+  await onRequestGet(context(undefined, { RECORDINGS: kv }));
+  await Promise.all(pending);
+  assert.equal(JSON.parse(kv.map.get("last-good")).videos.length, 5);
+});
+
+test("does not overwrite the saved list with an empty feed", async () => {
+  mockFeed(200, "<feed></feed>");
+  const kv = memoryKV(JSON.stringify({ videos: [{ id: "abc123def45", title: "Old" }] }));
+  await onRequestGet(context(undefined, { RECORDINGS: kv }));
+  await Promise.all(pending);
+  assert.equal(JSON.parse(kv.map.get("last-good")).videos[0].title, "Old");
+});
+
+test("during a YouTube outage serves the last good list, cached for 5 minutes", async () => {
+  mockFeed();
+  const kv = memoryKV();
+  await onRequestGet(context(undefined, { RECORDINGS: kv }));
+  await Promise.all(pending);
+  store.clear();
+  mockFeed(503);
+  const res = await onRequestGet(context(undefined, { RECORDINGS: kv }));
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("cache-control"), "public, max-age=300");
+  assert.equal(res.headers.get("x-recordings-stale"), "1");
+  assert.equal((await res.json()).videos.length, 5);
+});
+
+test("an outage with nothing saved still returns 502 so the page embeds the playlist", async () => {
+  mockFeed(503);
+  const res = await onRequestGet(context(undefined, { RECORDINGS: memoryKV() }));
+  assert.equal(res.status, 502);
+});
+
+test("a KV read error during an outage falls back to 502", async () => {
+  mockFeed(503);
+  const kv = { get: async () => { throw new Error("kv down"); }, put: async () => {} };
+  const err = console.error; console.error = () => {};
+  try {
+    const res = await onRequestGet(context(undefined, { RECORDINGS: kv }));
+    assert.equal(res.status, 502);
+  } finally { console.error = err; }
 });

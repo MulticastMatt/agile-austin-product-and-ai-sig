@@ -2,3 +2,8 @@
 name = "agile-austin-product-and-ai-sig"
 pages_build_output_dir = "public"
 compatibility_date = "2026-12-01"
+
+# Last good recordings list, served when the YouTube feed is down.
+[[kv_namespaces]]
+binding = "RECORDINGS"
+id = "e9122d42477146a7be6ce71a81ce12b5"
