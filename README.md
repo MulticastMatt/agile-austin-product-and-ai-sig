@@ -12,6 +12,20 @@ server.mjs              local preview server (same /api/recordings endpoint)
 test/                   unit tests (`npm test`)
 ```
 
+## Architecture
+
+![Architecture diagram: visitors load the static site from Cloudflare Pages; the page calls the /api/recordings Pages Function, which uses the edge cache, the YouTube playlist RSS feed and a Workers KV copy of the last good list; videos play in the YouTube embed; pushes to GitHub main trigger a Cloudflare Pages build and deploy.](docs/architecture.svg)
+
+1. The visitor's browser loads the static site from Cloudflare Pages, with the security headers from `public/_headers`.
+2. `app.js` calls `GET /api/recordings`, a Pages Function.
+3. The function answers from Cloudflare's edge cache when it can (1 hour for a fresh list).
+4. On a cache miss it reads the YouTube playlist RSS feed and returns the latest five talks.
+5. Each good list is saved to Workers KV. If YouTube fails, the function serves that saved list (cached 5 minutes); with nothing saved, the page embeds the playlist player.
+6. Talks play in the privacy-enhanced YouTube embed; thumbnails come from `i.ytimg.com`.
+7. Buttons link out to Meetup (upcoming sessions) and the Google Forms speaker form.
+
+Deploys: **A** a push to `main` on GitHub **B** triggers a Cloudflare Pages build **C** that publishes `public/`, `functions/` and the KV binding to the edge. Other branches get preview URLs.
+
 ## Run it locally
 
 ```
